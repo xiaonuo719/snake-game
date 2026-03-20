@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 贪食蛇游戏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+        
+        #gameContainer {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        #gameCanvas {
+            border: 3px solid #00ff88;
+            border-radius: 10px;
+            display: block;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+        
+        #scoreBoard {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .score-item {
+            background: rgba(0, 255, 136, 0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid #00ff88;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .controls kbd {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 0 3px;
+        }
+        
+        #startBtn {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            border: none;
+            border-radius: 30px;
+            color: #1a1a2e;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
+        }
+        
+        #startBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.6);
+        }
+        
+        .mobile-controls {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 500px) {
+            .mobile-controls {
+                display: grid;
+                grid-template-columns: repeat(3, 60px);
+                grid-template-rows: repeat(3, 60px);
+                gap: 5px;
+                justify-content: center;
+            }
+            
+            .mobile-controls button {
+                font-size: 1.5rem;
+                background: rgba(0, 255, 136, 0.3);
+                border: 2px solid #00ff88;
+                border-radius: 10px;
+                color: white;
+                cursor: pointer;
+            }
+            
+            .mobile-controls button:active {
+                background: rgba(0, 255, 136, 0.6);
+            }
+            
+            #upBtn { grid-column: 2; grid-row: 1; }
+            #leftBtn { grid-column: 1; grid-row: 2; }
+            #rightBtn { grid-column: 3; grid-row: 2; }
+            #downBtn { grid-column: 2; grid-row: 3; }
+            
+            h1 { font-size: 1.8rem; }
+            #gameCanvas { width: 300px; height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🐍 贪食蛇</h1>
+    
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        
+        <div id="scoreBoard">
+            <div class="score-item">🎯 分数: <span id="score">0</span></div>
+            <div class="score-item">🏆 最高: <span id="highScore">0</span></div>
+        </div>
+    </div>
+    
+    <button id="startBtn">🎮 开始游戏</button>
+    
+    <div class="controls">
+        使用 <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> 或 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 控制方向
+    </div>
+    
+    <div class="mobile-controls">
+        <button id="upBtn">↑</button>
+        <button id="leftBtn">←</button>
+        <button id="rightBtn">→</button>
+        <button id="downBtn">↓</button>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
